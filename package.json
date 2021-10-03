@@ -1,0 +1,22 @@
+{
+  "name": "nodesync-monitor",
+  "version": "0.1.0",
+  "description": "Small personal script to monitor sync lag of a few blockchain nodes.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "monitoring",
+    "blockchain",
+    "node",
+    "sync"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {},
+  "devDependencies": {}
+}
+
