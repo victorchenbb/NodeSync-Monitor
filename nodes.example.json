@@ -1,0 +1,22 @@
+{
+  "reference": {
+    "name": "public-mainnet",
+    "url": "https://example.com/reference",
+    "type": "mock"
+  },
+  "nodes": [
+    {
+      "name": "local-node-1",
+      "url": "http://localhost:8545",
+      "type": "mock"
+    },
+    {
+      "name": "local-node-2",
+      "url": "http://localhost:9545",
+      "type": "mock"
+    }
+  ],
+  "pollIntervalSeconds": 30,
+  "maxLagBlocks": 5
+}
+
