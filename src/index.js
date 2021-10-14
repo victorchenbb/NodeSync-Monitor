@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { loadConfig } from "./config.js";
+import { startMonitor } from "./monitor.js";
 
 function main() {
   const configPath = process.argv[2];
@@ -19,7 +20,8 @@ function main() {
   console.log(
     `Watching ${config.nodes.length} node(s) against reference "${config.reference.name}"`
   );
+
+  startMonitor(config);
 }
 
 main();
-
