@@ -1,4 +1,5 @@
 import { getJson } from "./httpClient.js";
+import { logLine } from "./logger.js";
 
 async function fetchHeight(endpoint) {
   if (endpoint.type === "mock") {
@@ -26,16 +27,22 @@ export async function pollOnce(config) {
   console.log("");
   console.log(header);
   console.log("=".repeat(header.length));
+  logLine(header);
 
   if (referenceHeight == null) {
     console.log("Reference height: (mock or unavailable)");
+    logLine("Reference height: (mock or unavailable)");
   } else {
-    console.log(`Reference height: ${referenceHeight}`);
+    const line = `Reference height: ${referenceHeight}`;
+    console.log(line);
+    logLine(line);
   }
 
   console.log("");
   console.log("Node               Height   Lag   Status");
   console.log("----------------------------------------");
+  logLine("Node               Height   Lag   Status");
+  logLine("----------------------------------------");
 
   config.nodes.forEach((node, index) => {
     const height = nodeHeights[index];
@@ -59,11 +66,13 @@ export async function pollOnce(config) {
       status = "n/a";
     }
 
-    console.log(
+    const row =
       `${name} ${heightLabel.toString().padStart(7, " ")} ${lagLabel
         .toString()
-        .padStart(5, " ")}   ${status}`
-    );
+        .padStart(5, " ")}   ${status}`;
+
+    console.log(row);
+    logLine(row);
   });
 }
 
@@ -81,4 +90,3 @@ export function startMonitor(config) {
     console.error("Initial poll failed:", err.message);
   });
 }
-

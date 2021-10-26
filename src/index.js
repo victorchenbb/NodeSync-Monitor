@@ -2,6 +2,7 @@
 
 import { loadConfig } from "./config.js";
 import { startMonitor } from "./monitor.js";
+import { initLogger } from "./logger.js";
 
 function main() {
   const configPath = process.argv[2];
@@ -20,6 +21,11 @@ function main() {
   console.log(
     `Watching ${config.nodes.length} node(s) against reference "${config.reference.name}"`
   );
+
+  const logFile = process.env.NODESYNC_LOG || null;
+  if (logFile) {
+    initLogger(logFile);
+  }
 
   startMonitor(config);
 }
