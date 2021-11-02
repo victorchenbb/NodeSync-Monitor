@@ -34,7 +34,6 @@ export function loadConfig(configPathFromCli) {
     reference: parsed.reference,
     nodes: parsed.nodes,
     pollIntervalSeconds: parsed.pollIntervalSeconds || 30,
-    maxLagBlocks: parsed.maxLagBlocks || 10,
+    maxLagBlocks: parsed.maxLagBlocks || 10
   };
 }
-
